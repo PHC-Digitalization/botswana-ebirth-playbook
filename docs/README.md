@@ -27,6 +27,6 @@ The joint workplan spreadsheet remains the live tracker for owners, dates and st
 
 ## Download
 
-{% file src=".gitbook/assets/Botswana_eBirth_Implementation_Playbook_v0.3.docx" %}
+{% file src=".gitbook/assets/Botswana_eBirth_Implementation_Playbook.pdf" %}
 Download the full playbook as a Word document (version 0.3).
 {% endfile %}
