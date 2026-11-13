@@ -1,0 +1,11 @@
+# Generated preview site (built by tools/build_preview.py)
+site/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+~$*.docx
+__pycache__/

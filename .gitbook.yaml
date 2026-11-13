@@ -1,0 +1,7 @@
+# GitBook Git Sync configuration
+# The published book is built from the docs/ folder.
+root: ./docs/
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md

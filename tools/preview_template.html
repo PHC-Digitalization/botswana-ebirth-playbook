@@ -1,0 +1,271 @@
+<title>Botswana eBirth Playbook</title>
+<meta name="claude:viewport-fit-sides" content="true">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f5f8fb; --text:#16212b; --muted:#566573; --line:#dde5ec;
+  --accent:#1f6fa8; --accent-soft:#e3f0fa; --band:#75aadb;
+  --info-bg:#eaf3fb; --info-bd:#75aadb; --warn-bg:#fdf3e2; --warn-bd:#d99a2b;
+  --ok-bg:#e8f5ec; --ok-bd:#3f9a5b;
+  --met:#2f7d47; --met-bg:#e3f3e8; --part:#9a6a12; --part-bg:#fbf0d9; --not:#b03a2e; --not-bg:#fbe5e2;
+  --code:#eef2f6; --shadow:0 1px 2px rgba(16,33,43,.06),0 4px 16px rgba(16,33,43,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161d; --panel:#141e27; --text:#e4ebf1; --muted:#9aabb9; --line:#24323f;
+    --accent:#8cc3ec; --accent-soft:#17324a; --band:#75aadb;
+    --info-bg:#132a3d; --info-bd:#4f8fc4; --warn-bg:#33270f; --warn-bd:#c28a26;
+    --ok-bg:#12301d; --ok-bd:#3f9a5b;
+    --met:#7fd19a; --met-bg:#143521; --part:#e8c06a; --part-bg:#3a2d10; --not:#f09a90; --not-bg:#3d1a16;
+    --code:#1b2833; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --panel:#141e27; --text:#e4ebf1; --muted:#9aabb9; --line:#24323f;
+  --accent:#8cc3ec; --accent-soft:#17324a; --band:#75aadb;
+  --info-bg:#132a3d; --info-bd:#4f8fc4; --warn-bg:#33270f; --warn-bd:#c28a26;
+  --ok-bg:#12301d; --ok-bd:#3f9a5b;
+  --met:#7fd19a; --met-bg:#143521; --part:#e8c06a; --part-bg:#3a2d10; --not:#f09a90; --not-bg:#3d1a16;
+  --code:#1b2833; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.flag{height:8px;background:linear-gradient(to bottom,var(--band) 0 35%,#fff 35% 42%,#111 42% 58%,#fff 58% 65%,var(--band) 65%)}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:15px;line-height:1.2;display:flex;flex-direction:column;min-width:0}
+.brand small{font-weight:400;color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;height:36px;min-width:36px;padding:0 10px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.iconbtn:hover{border-color:var(--accent)}
+#menuBtn{display:none}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav.side{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;border-right:1px solid var(--line);padding:16px 12px 40px 16px;background:var(--bg)}
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:0 12px;font:inherit;font-size:14px}
+.search input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:18px 8px 6px}
+nav.side a.item{display:block;text-decoration:none;color:var(--text);font-size:14px;line-height:1.35;padding:7px 10px;border-radius:7px}
+nav.side a.item.sub{padding-left:24px;font-size:13.5px;color:var(--muted)}
+nav.side a.item:hover{background:var(--panel)}
+nav.side a.item.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.results a{display:block;text-decoration:none;color:var(--text);padding:8px 10px;border-radius:7px;font-size:14px}
+.results a:hover{background:var(--panel)}
+.results small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}
+.results mark{background:var(--accent-soft);color:inherit;padding:0 1px;border-radius:2px}
+main{min-width:0;padding:28px max(16px,env(safe-area-inset-right)) 80px 48px}
+article{max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:6px}
+article h1{font-size:32px;line-height:1.2;margin:0 0 20px;letter-spacing:-.01em}
+article h2{font-size:22px;line-height:1.3;margin:36px 0 12px;padding-top:4px}
+article h3{font-size:18px;margin:28px 0 10px}
+article p,article li{max-width:76ch}
+article img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in}
+figure{margin:24px 0}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+figcaption p{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:600;white-space:nowrap}
+td.nw{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.met{color:var(--met);background:var(--met-bg)}
+.pill.part{color:var(--part);background:var(--part-bg)}
+.pill.not{color:var(--not);background:var(--not-bg)}
+.hint{border-left:4px solid var(--info-bd);background:var(--info-bg);border-radius:0 10px 10px 0;padding:12px 18px;margin:20px 0}
+.hint.warning{border-color:var(--warn-bd);background:var(--warn-bg)}
+.hint.success{border-color:var(--ok-bd);background:var(--ok-bg)}
+.hint>:first-child{margin-top:0}.hint>:last-child{margin-bottom:0}
+.filecard{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel);margin:16px 0}
+.filecard .ic{width:40px;height:48px;border-radius:6px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+.filecard small{color:var(--muted);display:block}
+li.task{list-style:none;margin-left:-22px}
+li.task input{margin-right:8px;transform:translateY(1px);accent-color:var(--accent)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;max-width:860px}
+.pager a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 16px;text-decoration:none;color:var(--text)}
+.pager a:hover{border-color:var(--accent)}
+.pager small{color:var(--muted);display:block;font-size:12px}
+.pager .next{text-align:right;grid-column:2}
+.lightbox{position:fixed;inset:0;background:rgba(8,14,20,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+.scrim{display:none}
+@media (max-width:900px){
+  #menuBtn{display:inline-flex}
+  .layout{grid-template-columns:1fr}
+  nav.side{position:fixed;left:0;top:57px;bottom:0;width:min(320px,86vw);height:auto;z-index:30;transform:translateX(-100%);transition:transform .2s ease;box-shadow:var(--shadow)}
+  body.nav-open nav.side{transform:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:57px 0 0 0;background:rgba(0,0,0,.35);z-index:25}
+  main{padding:20px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+  article h1{font-size:26px}
+  .brand{font-size:14px}.brand small{display:none}
+  .pager{grid-template-columns:1fr}.pager .next{grid-column:1}
+}
+@media print{header.top,nav.side,.pager,.flag{display:none}.layout{display:block}main{padding:0}}
+</style>
+
+<div class="flag" aria-hidden="true"></div>
+<header class="top">
+  <button class="iconbtn" id="menuBtn" aria-label="Open contents"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="brand">Botswana eBirth Implementation Playbook<small>Version 0.3 · Working draft for MoH and MLHA review</small></div>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Contents">
+    <div class="search"><input id="q" type="search" placeholder="Search the playbook" autocomplete="off" aria-label="Search the playbook"></div>
+    <div id="results" class="results" hidden></div>
+    <div id="toc"></div>
+  </nav>
+  <main id="main"><article id="page"></article><div class="pager" id="pager"></div></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+const PAGES = /*__PAGES__*/[];
+const byId = Object.fromEntries(PAGES.map(p => [p.id, p]));
+const byPath = Object.fromEntries(PAGES.map(p => [p.path, p]));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+
+// ---------- theme ----------
+const savedTheme = store.get('pb-theme');
+if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+document.getElementById('themeBtn').onclick = () => {
+  const cur = document.documentElement.getAttribute('data-theme') ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  store.set('pb-theme', next);
+};
+
+// ---------- navigation ----------
+function buildToc(){
+  let html = '', group;
+  for (const p of PAGES){
+    if (p.group !== group){ group = p.group; if (group) html += `<div class="grp">${esc(group)}</div>`; }
+    html += `<a class="item${p.level ? ' sub' : ''}" href="#${p.id}" data-id="${p.id}">${esc(p.title)}</a>`;
+  }
+  document.getElementById('toc').innerHTML = html;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+// ---------- GitBook syntax → HTML ----------
+function gitbook(md){
+  md = md.replace(/\{%\s*hint style="(\w+)"\s*%\}([\s\S]*?)\{%\s*endhint\s*%\}/g,
+    (_, s, body) => `<div class="hint ${s}">\n\n${body.trim()}\n\n</div>`);
+  md = md.replace(/\{%\s*file src="([^"]+)"\s*%\}([\s\S]*?)\{%\s*endfile\s*%\}/g, (_, src, cap) => {
+    const name = src.split('/').pop();
+    return `<div class="filecard"><div class="ic">DOCX</div><div><strong>${esc(name)}</strong>` +
+      `<small>${esc(cap.trim())} The file is in the GitHub repository under docs/.gitbook/assets and downloads from the GitBook site.</small></div></div>`;
+  });
+  return md;
+}
+const PILL = {'met':'met','partly met':'part','not met':'not'};
+
+function render(id){
+  const p = byId[id] || PAGES[0];
+  const art = document.getElementById('page');
+  const crumb = p.group ? `<div class="crumb">${esc(p.group)}</div>` : '';
+  art.innerHTML = crumb + marked.parse(gitbook(p.md), {gfm:true});
+
+  // tables: scroll wrapper + status pills
+  art.querySelectorAll('table').forEach(t => {
+    const w = document.createElement('div'); w.className = 'tablewrap';
+    t.parentNode.insertBefore(w, t); w.appendChild(t);
+    t.querySelectorAll('td:first-child').forEach(td => { if (td.textContent.trim().length <= 7) td.classList.add('nw'); });
+    t.querySelectorAll('td').forEach(td => {
+      const k = PILL[td.textContent.trim().toLowerCase()];
+      if (k) td.innerHTML = `<span class="pill ${k}">${esc(td.textContent.trim())}</span>`;
+    });
+  });
+  // task lists: tickable, remembered in this browser
+  art.querySelectorAll('li input[type=checkbox]').forEach((cb, i) => {
+    const key = `pb-task:${p.id}:${i}`;
+    cb.closest('li').classList.add('task');
+    cb.disabled = false;
+    const v = store.get(key); if (v !== null) cb.checked = v === '1';
+    cb.onchange = () => store.set(key, cb.checked ? '1' : '0');
+  });
+  // links to other pages
+  art.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    const m = h.match(/^([^#]+\.md)(#.*)?$/);
+    if (m){
+      const base = p.path.includes('/') ? p.path.replace(/[^/]+$/, '') : '';
+      const parts = (base + m[1]).split('/'); const out = [];
+      parts.forEach(s => s === '..' ? out.pop() : s && s !== '.' && out.push(s));
+      const target = byPath[out.join('/')]; if (target) a.setAttribute('href', '#' + target.id);
+    }
+  });
+  art.querySelectorAll('img').forEach(img => img.onclick = () => {
+    const lb = document.getElementById('lb'); lb.querySelector('img').src = img.src; lb.classList.add('on');
+  });
+
+  // pager
+  const i = PAGES.indexOf(p), prev = PAGES[i-1], next = PAGES[i+1];
+  document.getElementById('pager').innerHTML =
+    (prev ? `<a href="#${prev.id}"><small>Previous</small>${esc(prev.title)}</a>` : '') +
+    (next ? `<a class="next" href="#${next.id}"><small>Next</small>${esc(next.title)}</a>` : '');
+
+  document.querySelectorAll('nav.side a.item').forEach(a => a.classList.toggle('on', a.dataset.id === p.id));
+  const on = document.querySelector('nav.side a.item.on'); if (on) on.scrollIntoView({block:'nearest'});
+  document.title = (p.id === 'home' ? '' : p.title + ' · ') + 'Botswana eBirth Playbook';
+  window.scrollTo(0, 0);
+  document.body.classList.remove('nav-open');
+}
+
+function route(){ render((location.hash || '#home').slice(1).split('/')[0]); }
+window.addEventListener('hashchange', route);
+
+// ---------- search ----------
+const plain = PAGES.map(p => ({p, text: p.md
+  .replace(/\{%[^%]*%\}/g, ' ').replace(/<[^>]+>/g, ' ').replace(/[#*|>`_]/g, ' ')
+  .replace(/\s+/g, ' ')}));
+const q = document.getElementById('q'), results = document.getElementById('results'), toc = document.getElementById('toc');
+q.addEventListener('input', () => {
+  const term = q.value.trim().toLowerCase();
+  if (term.length < 2){ results.hidden = true; toc.hidden = false; return; }
+  const hits = [];
+  for (const {p, text} of plain){
+    const lower = text.toLowerCase(); let idx = lower.indexOf(term), n = 0;
+    const inTitle = p.title.toLowerCase().includes(term);
+    if (idx < 0 && !inTitle) continue;
+    while (idx >= 0){ n++; idx = lower.indexOf(term, idx + term.length); }
+    const first = Math.max(0, lower.indexOf(term));
+    const snip = text.slice(Math.max(0, first - 50), first + 90);
+    const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig');
+    hits.push({p, score: n + (inTitle ? 50 : 0), snip: esc(snip).replace(re, m => `<mark>${m}</mark>`)});
+  }
+  hits.sort((a, b) => b.score - a.score);
+  results.innerHTML = hits.length
+    ? hits.slice(0, 20).map(h => `<a href="#${h.p.id}">${esc(h.p.title)}<small>…${h.snip}…</small></a>`).join('')
+    : '<div class="grp" style="text-transform:none;letter-spacing:0">No pages match.</div>';
+  results.hidden = false; toc.hidden = true;
+});
+results.addEventListener('click', e => { if (e.target.closest('a')){ q.value = ''; results.hidden = true; toc.hidden = false; } });
+
+// ---------- mobile menu, lightbox ----------
+document.getElementById('menuBtn').onclick = () => document.body.classList.toggle('nav-open');
+document.getElementById('scrim').onclick = () => document.body.classList.remove('nav-open');
+document.getElementById('lb').onclick = e => e.currentTarget.classList.remove('on');
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { document.getElementById('lb').classList.remove('on'); document.body.classList.remove('nav-open'); }
+  if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+});
+
+buildToc();
+route();
+</script>
